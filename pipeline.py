@@ -1,6 +1,9 @@
 import re
 from typing import Any
 
+import json
+from pathlib import Path
+
 import joblib
 import requests
 import torch
@@ -217,3 +220,13 @@ def fetch_latest_samples(
     # Sort newest-first so classes are mixed across buttons 1–20 (no label spoiler by order)
     samples.sort(key=lambda b: b["id"], reverse=True)
     return samples
+
+
+DEFAULT_FROZEN_PATH = Path("frozen_samples.json")
+
+
+def load_frozen_samples(
+    path: str | Path = DEFAULT_FROZEN_PATH,
+) -> tuple[list[dict[str, Any]], str | None]:
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    return raw["samples"], raw.get("captured_at")
