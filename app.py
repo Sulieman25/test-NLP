@@ -161,7 +161,7 @@ elif samples:
         if st.session_state["active_sample"]
         else None
     )
-    cols_per_row = 5
+    cols_per_row = 10
     for row_start in range(0, len(samples), cols_per_row):
         row_items = samples[row_start : row_start + cols_per_row]
         cols = st.columns(cols_per_row)
